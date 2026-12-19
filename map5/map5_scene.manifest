@@ -1,0 +1,63 @@
+ManifestFileVersion: 0
+UnityVersion: 6000.6.7f1
+CRC: 3008266633
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 5bc9f5e43df35284dd21323bd6acaabe
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 9192fadd8853c0c551191a148a4657cd
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: e4a5a74ff6adb668b11601e7e71181bb
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 23
+  Script: {instanceID: 0}
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 33
+  Script: {instanceID: 0}
+- Class: 43
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 65
+  Script: {instanceID: 0}
+- Class: 89
+  Script: {instanceID: 0}
+- Class: 104
+  Script: {instanceID: 0}
+- Class: 108
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: 5858572b34d3f3c4e8d4772a80704102, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 18d6b6795acc97846b166b32fe6903d7, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: f5dc1d0b41523604fbe3608f9fc15fd2, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: be4a102cce3026b4db731fad4ffc6339, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 951f0e0b0dee8014b8f2d1fce3ebb292, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+- Class: 157
+  Script: {instanceID: 0}
+- Class: 196
+  Script: {instanceID: 0}
+- Class: 198
+  Script: {instanceID: 0}
+- Class: 199
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Premium/Map5Game.unity
+Dependencies: []
