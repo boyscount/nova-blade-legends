@@ -1,0 +1,25 @@
+ManifestFileVersion: 0
+UnityVersion: 6000.6.7f1
+CRC: 2454326920
+HashAppended: 0
+AssetBundleManifest:
+  AssetBundleInfos:
+    Info_0:
+      Name: map5_common
+      Dependencies: {}
+    Info_1:
+      Name: map5_scene
+      Dependencies:
+        Dependency_0: map5_common
+    Info_2:
+      Name: map5gamepart0
+      Dependencies:
+        Dependency_0: map5_common
+    Info_3:
+      Name: map5gamepart1
+      Dependencies:
+        Dependency_0: map5_common
+    Info_4:
+      Name: map5gamepart2
+      Dependencies:
+        Dependency_0: map5_common

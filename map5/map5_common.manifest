@@ -1,0 +1,87 @@
+ManifestFileVersion: 0
+UnityVersion: 6000.6.7f1
+CRC: 3652020639
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 3e51dc0a669335918cbdf15c654a2f55
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: d5b1802501938ccd9ac76dfe2ea9b09e
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 35315eda1d3fcca60dcc3be0981cfa1a
+HashAppended: 0
+ClassTypes:
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Premium/Textures/Map5/map5_meadow.png
+- Assets/Premium/Materials/lantern_post.mat
+- Assets/Premium/Textures/prop_rock_small_set_hell.png
+- Assets/Premium/Textures/Map5/map5_bpave_hell.png
+- Assets/Premium/Textures/prop_grass_tuft.png
+- Assets/Premium/Shaders/Painted.shader
+- Assets/Premium/Materials/Map5Ground.mat
+- Assets/Premium/Materials/Map5Air_hell_fire.mat
+- Packages/com.unity.render-pipelines.universal/Shaders/Unlit.shader
+- Assets/Premium/Textures/prop_banner_blue.png
+- Assets/Premium/Shaders/Blockout.shader
+- Assets/Premium/Textures/SoftGlow.png
+- Assets/Premium/Materials/crystal_violet.mat
+- Assets/Premium/Shaders/Map5Air.shader
+- Assets/Premium/Textures/Map5/m5_cloud.png
+- Assets/Premium/Textures/Map5/m5_flame.png
+- Assets/Premium/Materials/camp_altar.mat
+- Assets/Premium/Shaders/Map5Ground.shader
+- Assets/Premium/Materials/deadwood.mat
+- Assets/Premium/Textures/prop_crystal_gold.png
+- Assets/Premium/Textures/Map5/m5_trail_dirt.png
+- Assets/Premium/Materials/brazier_hell.mat
+- Assets/Premium/Materials/camp_altar_hell.mat
+- Assets/Premium/Textures/Map5/map5_bpave_heaven.png
+- Assets/Premium/Materials/crystal_cyan.mat
+- Assets/Premium/Materials/brazier.mat
+- Assets/Premium/Materials/bush_big_leaf.mat
+- Assets/Altar_Ruins_FREE/Art/Textures/Trim_Sheet/Trim_Sheet_Diffuse.png
+- Assets/Premium/Textures/prop_rock_big.png
+- Assets/Premium/Textures/prop_lantern_post.png
+- Packages/com.unity.render-pipelines.universal/Shaders/Utils/FallbackError.shader
+- Assets/Premium/Textures/ground_jungle_dark.png
+- Assets/Premium/Materials/Map5Air_hell_flame.mat
+- Assets/Premium/Textures/Map5/map5_ash.png
+- Assets/Premium/Materials/Map5Puddle.mat
+- Assets/Premium/Materials/rock_big_hellcamp.mat
+- Assets/Premium/Textures/prop_brazier.png
+- Assets/Premium/Textures/prop_camp_altar.png
+- Assets/Premium/Textures/Map5/m5_rune.png
+- Assets/Premium/Shaders/Map5Puddle.shader
+- Assets/Premium/Textures/ground_dirt.png
+- Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/FallbackShader.shader
+- Assets/Premium/Textures/prop_bush_big_leaf.png
+- Assets/Premium/Materials/rock_small_set.mat
+- Assets/Premium/Materials/Map5Blockout.mat
+- Assets/Premium/Materials/Glow_FFD97380.mat
+- Assets/Premium/Materials/banner_red.mat
+- Assets/Premium/Materials/grass_tuft.mat
+- Assets/Premium/Textures/Map5/m5_shaft.png
+- Assets/Premium/Materials/Map5Air_hell_firepool.mat
+- Assets/Premium/Shaders/Map5Decal.shader
+- Assets/Premium/Textures/prop_banner_red.png
+- Assets/Premium/Textures/ground_grass.png
+- Assets/Premium/Materials/banner_blue.mat
+- Assets/Premium/Materials/crystal_gold.mat
+- Assets/Premium/Materials/rock_big.mat
+- Assets/Premium/Textures/prop_rock_small_set.png
+- Assets/Premium/Materials/rock_small_set_hell.mat
+- Assets/Premium/Textures/Map5/map5_curb_heaven.png
+- Assets/Premium/Textures/prop_crystal_cyan.png
+- Assets/Premium/Materials/ground_m5curb_heaven.mat
+- Assets/Premium/Textures/Map5/map5_sand.png
+- Packages/com.unity.render-pipelines.universal/Shaders/Lit.shader
+Dependencies: []

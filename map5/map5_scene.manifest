@@ -1,0 +1,64 @@
+ManifestFileVersion: 0
+UnityVersion: 6000.6.7f1
+CRC: 3602009555
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 46bb65c601ca6e2c27b51948309d3189
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 683b628104e4f68ce68c7244b654aa9c
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 6d550c58bfd25edd4df2b7cf84548278
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 23
+  Script: {instanceID: 0}
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 33
+  Script: {instanceID: 0}
+- Class: 43
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 65
+  Script: {instanceID: 0}
+- Class: 89
+  Script: {instanceID: 0}
+- Class: 104
+  Script: {instanceID: 0}
+- Class: 108
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: 5858572b34d3f3c4e8d4772a80704102, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 18d6b6795acc97846b166b32fe6903d7, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: f5dc1d0b41523604fbe3608f9fc15fd2, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: be4a102cce3026b4db731fad4ffc6339, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 951f0e0b0dee8014b8f2d1fce3ebb292, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+- Class: 157
+  Script: {instanceID: 0}
+- Class: 196
+  Script: {instanceID: 0}
+- Class: 198
+  Script: {instanceID: 0}
+- Class: 199
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Game/MapSplitTmp/Map5Game.unity
+Dependencies:
+- C:/Users/MP25BD7K/Documents/nova-blade-unity/Builds/WebGL/map5/map5_common

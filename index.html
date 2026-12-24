@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0b0716">
+  <!-- the same title faces as the game (Cinzel, Taviraj; OFL) so the page and the game's opening logo look alike -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Taviraj:wght@500&display=swap" rel="stylesheet">
+  <title>Nova Blade Legends</title>
+  <!-- (2026-12-17, owner picked icon A Fantasy) tab icon = gold-ring favicon, home screen = Fantasy app icon; made by docs/AppIcon/make_icons.py -->
+  <link rel="icon" href="icons/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon_32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon_16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="icons/manifest.webmanifest">
+  <style>
+    /* Full-screen game canvas with a loading bar and a "rotate your phone" prompt. The violet and gold of the game's opening logo (2026-11-14). */
+    html, body { margin: 0; height: 100%; background: #07050d; color: #f3f0e6; font-family: "Segoe UI", Tahoma, sans-serif; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
+    /* (2026-12-13, owner: "ขยายเต็มจอเหมือนเดิม") the game fills the whole screen; the match HUD steps in from the notch (SafeSides) */
+    #unity-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; background: #07050d; }
+    /* (2026-12-15, owner picked layout B) the loading page shows one hero at random over its class's background: name, class and
+       skills on the left, the hero on the right, and its classic skin beside it when it has one. Pictures in load/ (genload.py). */
+    #load { position: fixed; inset: 0; z-index: 2; overflow: hidden; background: #07050d center / cover no-repeat; }
+    #load .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,4,14,.9) 0%, rgba(8,4,14,.62) 34%, rgba(8,4,14,0) 62%), linear-gradient(0deg, rgba(5,3,9,.92) 0%, rgba(5,3,9,0) 24%); }
+    #load .fig { position: absolute; bottom: -1vh; height: 98vh; max-width: 46vw; object-fit: contain; object-position: bottom; opacity: 0; transition: opacity .6s; animation: rise 1.2s ease-out both; }
+    #load .fig.on { opacity: 1; }
+    #load #fig1 { right: 15vw; z-index: 2; }
+    #load #fig2 { right: 1vw; height: 80vh; max-width: 24vw; z-index: 1; }
+    #load .info { position: absolute; left: max(5vw, env(safe-area-inset-left)); top: 6vh; width: 42vw; z-index: 3; font-family: "Taviraj", "Segoe UI", Tahoma, sans-serif; }
+    .logo { position: relative; font-family: "Cinzel", Georgia, serif; font-weight: 700; letter-spacing: .06em; font-size: clamp(26px, 9vh, 100px); line-height: .95; text-align: center; width: max-content; max-width: 100%;
+            background: linear-gradient(180deg, #fff3cf 0%, #ffd27a 45%, #c9852a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 10px rgba(255,140,40,.45)); animation: rise 1.2s ease-out both; }
+    .logo span { display: block; font-size: .32em; letter-spacing: .6em; margin-top: 1.2vh; background: linear-gradient(180deg, #efe6ff, #b9a3ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+    .line { width: 100%; max-width: 560px; height: 2px; margin: 3vh 0 2.6vh; background: linear-gradient(90deg, #ffcf70, rgba(255,207,112,0)); }
+    #hname { font-size: clamp(22px, 7.4vh, 80px); font-weight: 700; color: #fff5e8; line-height: 1.15; text-shadow: 0 2px 0 rgba(0,0,0,.7), 0 0 14px rgba(0,0,0,.8); font-family: Tahoma, "Segoe UI", sans-serif; }
+    #htag { font-size: clamp(13px, 3.2vh, 35px); font-weight: 700; margin-top: .8vh; text-shadow: 0 0 3px #000, 0 1px 2px #000; font-family: Tahoma, "Segoe UI", sans-serif; }
+    #htitle { font-size: clamp(13px, 3vh, 32px); font-weight: 700; color: #ffe2a0; margin-top: .9vh; text-shadow: 0 0 3px #000, 0 1px 2px #000; font-family: Tahoma, "Segoe UI", sans-serif; }
+    #hdesc { font-size: clamp(12px, 2.9vh, 31px); color: #ebe4f0; margin-top: .6vh; line-height: 1.45; text-shadow: 0 0 3px #000, 0 1px 2px #000; font-family: Tahoma, "Segoe UI", sans-serif; }
+    #load .foot { position: absolute; left: 50%; bottom: 3vh; transform: translateX(-50%); width: min(900px, 60vw); z-index: 4; text-align: center; font-family: Tahoma, "Segoe UI", sans-serif; }
+    #msg { display: flex; justify-content: space-between; color: #fff5e1; font-size: clamp(12px, 2.7vh, 29px); font-weight: 700; margin-bottom: .8vh; text-shadow: 0 0 3px #000, 0 1px 2px #000; }
+    #msg b { color: #ffe2a0; }
+    .bar { position: relative; width: 100%; height: max(8px, 1.1vh); border-radius: 4px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,207,112,.6); overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffdf8a, #ff9a3c); box-shadow: 0 0 12px rgba(255,170,60,.8); transition: width .25s; }
+    #tip { color: #e6def5; font-size: clamp(12px, 2.6vh, 28px); margin-top: 1.2vh; min-height: 2.8em; transition: opacity .4s; text-shadow: 0 0 3px #000, 0 1px 2px #000; }
+    /* a portrait window (a PC browser made narrow): the hero goes behind the text, smaller */
+    @media (max-aspect-ratio: 1/1) { #load #fig1 { right: -4vw; height: 62vh; max-width: 70vw; opacity: .45; } #load #fig2 { display: none; } #load .info { width: 88vw; } #load .foot { width: 88vw; } }
+    #rot { position: fixed; inset: 0; display: none; flex-direction: column; gap: 10px; align-items: center; justify-content: center; background: #070b0c; z-index: 5; text-align: center; padding: 0 24px; }
+    #rot .ph { width: 46px; height: 78px; border: 3px solid #f3f0e6; border-radius: 9px; animation: r 1.8s ease-in-out infinite; }
+    @keyframes r { 40%, 100% { transform: rotate(-90deg); } }
+    @media (orientation: portrait) and (pointer: coarse) { #rot { display: flex; } }
+    #err { position: fixed; left: 16px; right: 16px; bottom: 16px; display: none; padding: 10px; border: 1px solid #ff4d5e; background: rgba(30,6,10,.94); color: #ffd0d6; font-size: 13px; border-radius: 6px; z-index: 6; }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="load"><div class="shade"></div><img class="fig" id="fig2" alt=""><img class="fig" id="fig1" alt="">
+    <div class="info"><div class="logo">NOVA BLADE<span>LEGENDS</span></div><div class="line"></div><div id="hname"></div><div id="htag"></div><div id="htitle"></div><div id="hdesc"></div></div>
+    <div class="foot"><div id="msg"><span id="msgt"></span><b id="pct">0%</b></div><div class="bar"><i id="fill"></i></div><div id="tip"></div></div></div>
+  <div id="rot"><div class="ph"></div><b id="rott"></b><span id="rots" style="color:#b9c3bd;font-size:14px"></span></div>
+  <div id="err"></div>
+  <script>
+    var canvas = document.getElementById("unity-canvas");
+    // the loading bar with its percentage, and a tip that changes every few seconds while the game downloads
+    function setFill(v) { v = Math.max(0, Math.min(100, Math.round(v))); document.getElementById("fill").style.width = v + "%"; document.getElementById("pct").textContent = v + "%"; }
+    // Thai when the browser is set to Thai (or ?lang=th), English otherwise (the game keeps its own language setting where the page cannot read it)
+    var lq = /[?&]lang=(th|en)/.exec(location.search), L = lq ? (lq[1] === "th" ? 0 : 1) : /^th/i.test(navigator.language || "") ? 0 : 1;
+    document.documentElement.lang = L ? "en" : "th";
+    function T(th, en) { return L ? en : th; }
+    document.getElementById("msgt").textContent = T("กำลังโหลด...", "Loading...");
+    document.getElementById("rott").textContent = T("หมุนโทรศัพท์เป็นแนวนอน", "Turn your phone sideways");
+    document.getElementById("rots").textContent = T("เกมนี้เล่นแนวนอน · แตะจอเพื่อเต็มจอ", "This game plays in landscape · tap for full screen");
+    var tips = L ? ["Tip: dodge (R / Space) as an enemy winds up, then strike back", "Tip: your third skill is the ultimate, save it for when enemies bunch up", "Tip: in MOBA mode, jungle monsters give buffs and the guardian blesses the whole team",
+                    "Tip: press B to recall and heal, T to warp to a tower", "Tip: clear a hero's legend on hard to win its legend skin", "The first load takes a while, later ones are much faster"]
+                 : ["เคล็ดลับ: กดหลบ (R / Space) ตอนศัตรูง้างท่า แล้วสวนกลับ", "เคล็ดลับ: สกิลที่ 3 คือท่าไม้ตาย เก็บไว้ตอนศัตรูรวมกลุ่ม", "เคล็ดลับ: ในโหมด MOBA ฆ่ามอนป่าเพื่อรับบัฟ ล้มผู้พิทักษ์เพื่อพรทั้งทีม",
+                    "เคล็ดลับ: กด B กลับบ้านเพื่อฟื้นเลือด กด T วาปไปป้อม", "เคล็ดลับ: จบตำนานระดับยากเพื่อรับสกินตำนาน", "ครั้งแรกโหลดนานหน่อย ครั้งต่อไปจะเร็วขึ้นมาก"];
+    var tipAt = Math.floor(Math.random() * tips.length), tipEl = document.getElementById("tip"); tipEl.textContent = tips[tipAt];
+    var tipTimer = setInterval(function () { tipEl.style.opacity = 0; setTimeout(function () { tipAt = (tipAt + 1) % tips.length; tipEl.textContent = tips[tipAt]; tipEl.style.opacity = 1; }, 400); }, 4500);
+    // one hero at random from the ones a player can pick in a match (genload.py writes this list from Data.cs; Bolt, with no rigged model, is left out): n name, t title, d skills, c class, r ranged, s has a classic skin
+    var heroes = [{"id":"warrior","c":"warrior","r":0,"n":["วัลก้า","Valka"],"t":["นักรบเถื่อนแห่งขุนเขา","Mountain Barbarian"],"d":["เลือดหนา ปั่นดาบเป็นพายุกลางฝูงศัตรู","Lots of health, spins a blade storm through crowds"],"s":1},{"id":"samurai","c":"assassin","r":0,"n":["ซากุระ","Sakura"],"t":["ซามูไรกลีบซากุระ","Cherry-Blossom Samurai"],"d":["ว่องไวที่สุด พุ่งฟันทะลุศัตรู ระบำดาบไล่ฟันทีละตัว","The fastest: dashes through foes and dances from target to target"],"s":1},{"id":"harpy","c":"archer","r":1,"n":["แอริส","Aeris"],"t":["ฮาร์ปี้นักรบแห่งฟากฟ้า","Sky Harpy Warrior"],"d":["ยิงขนนกระยะไกล ดิ่งฟ้ากระแทก และพายุปีกดูดศัตรู","Long-range feathers, a crushing dive and a gale that pulls foes in"],"s":1},{"id":"spartan","c":"warrior","r":0,"n":["เลออน","Leon"],"t":["นักรบโล่แห่งหุบเขา","Shield Guardian of the Vale"],"d":["ถือโล่หนัก ทนทาน ปั่นดาบกลางฝูงศัตรู","Heavy shield, tough, spins through crowds"],"s":1},{"id":"elf","c":"archer","r":1,"n":["เอลวีน","Elwyn"],"t":["พรานธนูแห่งพงไพร","Forest Ranger"],"d":["ยิงไกล ปล่อยห่าลูกศร แล้วกระโดดถอยตั้งหลัก","Long range, arrow volleys, leaps back to reposition"],"s":1},{"id":"rowan","c":"archer","r":1,"n":["โรวัน","Rowan"],"t":["พรานธนูเงาพงไพร","Greenwood Hunter"],"d":["ยิงไกล ปล่อยห่าลูกศร แล้วกระโดดถอยตั้งหลัก","Long range, arrow volleys, leaps back to reposition"],"s":1},{"id":"ninja","c":"assassin","r":0,"n":["คาเงะ","Kage"],"t":["นินจาเงาราตรี","Night Shadow Ninja"],"d":["พุ่งฟันทะลุศัตรู เร็วที่สุดในบรรดาฮีโร่","Dashes through foes, the fastest hero"],"s":1},{"id":"hood","c":"assassin","r":0,"n":["เรเวน","Raven"],"t":["มือสังหารใต้ผ้าคลุม","Hooded Killer"],"d":["ไล่ฟันทีละเป้าแล้วหายไปในเงา","Strikes one target after another, then vanishes into shadow"],"s":1},{"id":"sunpriest","c":"cleric","r":1,"n":["โซเลีย","Solia"],"t":["นักบวชแห่งสุริยะ","Priestess of the Sun"],"d":["ยิงแสงศักดิ์สิทธิ์ ฟื้นพลังชีวิต และกางบาเรีย","Holy light, healing and barriers"],"s":1},{"id":"lyra","c":"cleric","r":1,"n":["ไลร่า","Lyra"],"t":["นักบวชจันทราแห่งเอลฟ์","Elven Moon Priestess"],"d":["พรแห่งจันทราฟื้นพลังชีวิต กางวงป้องกัน และลงทัณฑ์ศัตรู","Moonlit healing, a warding circle and smiting light"],"s":1},{"id":"monk","c":"monk","r":0,"n":["หมิง","Ming"],"t":["จอมยุทธ์หมัดเพลิงทอง","Golden Flame Fist"],"d":["เตะลอยฟ้า บู๊มือเปล่า ทุบพื้น ปั่นตัวเป็นพายุหมัด","Flying kicks, bare-handed brawling, ground slams and fist storms"],"s":1},{"id":"tenzin","c":"monk","r":0,"n":["เทนซิน","Tenzin"],"t":["พระนักสู้แขนเหล็ก","Iron-Armed Monk"],"d":["บู๊มือเปล่า ทุบพื้น ปั่นตัวเป็นพายุหมัด","Bare-handed brawling, ground slams and fist storms"],"s":1},{"id":"knight","c":"warrior","r":0,"n":["การ์แลนด์","Garland"],"t":["อัศวินโซ่เหล็ก","Iron Chain Knight"],"d":["เกราะหนัก เหวี่ยงโซ่ตรึง ดึงศัตรูเข้าหา แล้วฟาดค้อน","Heavy armour, a chain that holds and drags foes in, then the hammer"],"s":1},{"id":"flamepriest","c":"cleric","r":1,"n":["เซราฟินา","Seraphina"],"t":["นักบวชเพลิงศักดิ์สิทธิ์","Priestess of the Sacred Flame"],"d":["เปลวไฟชำระศัตรู ม่านไฟปกป้องทีม และตราไฟตรึงศัตรู","Purging flame, a fire veil for the team and a branding seal"],"s":1},{"id":"tiger","c":"monk","r":0,"n":["ไท่หู่","Taihu"],"t":["นักมวยวิชาเสือ","Tiger-Style Brawler"],"d":["กระโจนเข้าหา ตะปบด้วยกรงเล็บ และคำรามให้ศัตรูช้าลง","Pounces in, rakes with claws and roars foes slow"],"s":1},{"id":"rhino","c":"warrior","r":0,"n":["ทอร์กัน","Torgan"],"t":["แรดเกราะศิลา","Stonehide Rhino"],"d":["ตัวใหญ่ที่สุด พุ่งชนกลางกลุ่ม ทุบพื้น และแยกแผ่นดิน","The biggest of all, crashes into crowds, slams the ground and splits the earth"]},{"id":"turtle","c":"cleric","r":1,"n":["โบรัน","Boran"],"t":["ปราชญ์กระดองระฆัง","Bellshell Sage"],"d":["กระดองกันเพื่อน เสียงระฆังฟื้นเลือด และสะท้านศัตรู","A shell to guard friends, bells that heal and a toll that stuns"]},{"id":"hawk","c":"archer","r":1,"n":["เคสทริน","Kestrin"],"t":["พรานเหยี่ยวลมกรด","Galehawk Ranger"],"d":["ศรลมวกกลับ ทะยานฟ้าหลบ และเรียกเหยี่ยวพายุดิ่ง","A returning wind arrow, a leap into the sky and a diving storm of hawks"]},{"id":"fox","c":"assassin","r":0,"n":["เรนกะ","Renka"],"t":["จิ้งจอกวิญญาณสองหาง","Twin-Tail Spirit Fox"],"d":["วาร์ปไปหลังเป้า หางคู่ฟาดเป็นพายุ แล้วหายตัว","Blinks behind a target, lashes with twin tails, then vanishes"]},{"id":"wolf","c":"monk","r":0,"n":["ไรกา","Ryga"],"t":["หมาป่าจันทร์เสี้ยว","Moonfang Wolf"],"d":["พุ่งแทง หมุนดึงศัตรูเข้าหา แล้วกระโดดปักลงกลางวง","Lunges through, spins foes in, then leaps down into the middle"]},{"id":"linna","c":"assassin","r":0,"n":["ลินนา","Linna"],"t":["นักระบำใบมีดลมหยก","Jade Wind Blade Dancer"],"d":["มีดคู่ พุ่งเข้าฟัน ระบำใบมีดเป็นวงพายุ แล้วปลิดชีพเป้าเดียว","Twin daggers, dashes in, dances a storm of blades, then finishes one target"]},{"id":"naga","c":"mage","r":1,"n":["มณีรา","Manira"],"t":["นาคีแห่งมณีวารี","Naga of the Jewel Tide"],"d":["วงมณีระเบิด งูวิญญาณ และนาคราชผงาดตรึงศัตรู","A bursting jewel circle, a spirit serpent and a rising naga king that holds foes"]},{"id":"mage","c":"mage","r":1,"n":["อัลดริค","Aldric"],"t":["จอมเวทผ้าคลุมคราม","Azure-Cloak Archmage"],"d":["ยิงลำแสงเวท ปล่อยลูกไฟไล่ล่า และกางบาเรีย","Arcane beams, homing fireballs and a barrier"],"s":1},{"id":"darkmage","c":"mage","r":1,"n":["ไนต์","Night"],"t":["จอมเวทเสื้อคลุมดำ","Black-Coat Sorcerer"],"d":["ระดมลูกไฟเวทไล่ล่า แล้วเผาด้วยลำแสง","A barrage of homing spells, then a burning beam"],"s":1},{"id":"sorceress","c":"mage","r":1,"n":["เอเรีย","Aeria"],"t":["แม่มดวารีสีคราม","Azure Tide Witch"],"d":["คล่องตัว กางบาเรียแล้วยิงลำแสงเวท","Nimble, raises a barrier and fires arcane beams"],"s":1}];
+    var classes = { warrior: ["นักรบ", "Warrior", "#ff8a2a"], assassin: ["นักฆ่า", "Assassin", "#b86bff"], mage: ["จอมเวท", "Mage", "#4fb4ff"],
+                    archer: ["นักธนู", "Archer", "#ffc24a"], cleric: ["นักบวช", "Cleric", "#4fe89a"], monk: ["สายหมัด", "Fighter", "#ff4d5a"] };
+    (function () {
+      var m = /[?&]hero=(\w+)/.exec(location.search), h = null;
+      if (m) for (var i = 0; i < heroes.length; i++) if (heroes[i].id === m[1]) h = heroes[i];
+      if (!h) h = heroes[Math.floor(Math.random() * heroes.length)];
+      var k = classes[h.c] || classes.warrior, glow = "drop-shadow(0 0 7px " + k[2] + ") drop-shadow(0 0 16px " + k[2] + "99)";
+      document.getElementById("load").style.backgroundImage = "url(load/bg/" + h.c + ".webp)";
+      document.getElementById("hname").textContent = h.n[L];
+      var tag = document.getElementById("htag"); tag.textContent = k[L] + "  ·  " + (h.r ? T("ระยะไกล", "Ranged") : T("ระยะประชิด", "Melee")); tag.style.color = k[2];
+      document.getElementById("htitle").textContent = h.t[L];
+      document.getElementById("hdesc").textContent = h.d[L];
+      function show(id, src) { var e = document.getElementById(id); e.style.filter = glow; e.onload = function () { e.classList.add("on"); }; e.src = src; }
+      show("fig1", "load/h/" + h.id + ".webp");
+      if (h.s) show("fig2", "load/h/" + h.id + "_classic.webp"); else document.getElementById("fig2").style.display = "none";
+    })();
+    // keys only reach the game while the canvas has focus; right-click is used to move, so no browser menu
+    canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    canvas.addEventListener("pointerdown", function () { canvas.focus(); });
+    window.addEventListener("load", function () { canvas.focus(); });
+    // (iPads report themselves as a Mac, so they are told apart by touch)
+    var mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    // two builds: this page at the site root is the phone build; PC browsers go to the sharper PC build in pc/
+    if (!mobile && !/\/pc\/?/.test(location.pathname) && !/[?&]phone/.test(location.search)) location.replace("pc/" + location.search);
+    var config = {
+      dataUrl: "Build/7cb2dba5e28d2b569a3ba3ddf47b7fab.data.unityweb",
+      frameworkUrl: "Build/4e16dbda3644fa4b25f5953911cf612f.framework.js.unityweb",
+      codeUrl: "Build/b57ec337b7c8156dffe5f40a35319db9.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "home-redar",
+      productName: "Nova Blade Legends",
+      productVersion: "1.0",
+      matchWebGLToCanvasSize: true,
+      // the joined data blob has a new URL every visit: keep it out of the IndexedDB cache (the parts sit in the browser cache)
+      cacheControl: function (url) { return url.indexOf("blob:") === 0 ? "no-store" : "must-revalidate"; },
+      // phones: render a little below native resolution to keep the frame rate up
+      devicePixelRatio: mobile ? Math.min(window.devicePixelRatio || 1, 1.5) : undefined,
+      showBanner: function (msg, type) { if (type === "error") { var e = document.getElementById("err"); e.style.display = "block"; e.textContent = msg; } }
+    };
+    // tap once to go full screen (and lock landscape where the browser allows it)
+    document.addEventListener("pointerdown", function () {
+      if (!mobile || document.fullscreenElement) return;
+      var el = document.documentElement;
+      if (el.requestFullscreen) el.requestFullscreen().then(function () { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {}); }).catch(function () {});
+    }, { passive: true });
+    // the build sets this when the data file was cut into parts (GitHub Pages: 100 MB per file)
+    var dataParts = 3;
+    var blobUrl = null;   // the joined download: let go of it as soon as the game has loaded it (phones have little memory to spare)
+    function fetchData() {
+      if (!dataParts) return Promise.resolve();
+      var done = 0, urls = [];
+      for (var i = 0; i < dataParts; i++) urls.push(config.dataUrl + ".part" + i);
+      return Promise.all(urls.map(function (u) {
+        return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.arrayBuffer(); })
+          .then(function (b) { done++; setFill(done / dataParts * 80); return b; });
+      })).then(function (bufs) { blobUrl = config.dataUrl = URL.createObjectURL(new Blob(bufs)); });
+    }
+    var script = document.createElement("script");
+    script.src = "Build/be3fc86457bd9c90f03cda9ac2b4b383.loader.js";
+    // a new build: drop the old builds' files from Unity's IndexedDB cache first (each update left ~13 MB of code behind, and builds
+    // before the blob fix whole data files; on iPhone a home-screen icon used for months filled up and quit at the start of a match,
+    // 2026-11-17). Saved games live in another database (/idbfs) and stay.
+    function clearOldCache() {
+      var key = "novaBuildData", now = "7cb2dba5e28d2b569a3ba3ddf47b7fab.data.unityweb", was = null;
+      try { was = localStorage.getItem(key); } catch (e) {}
+      if (was === now) return Promise.resolve();
+      return new Promise(function (done) {
+        var finish = function () { try { localStorage.setItem(key, now); } catch (e) {} done(); };
+        try {
+          var req = indexedDB.deleteDatabase("UnityCache");
+          req.onsuccess = req.onerror = req.onblocked = finish;
+          setTimeout(finish, 3000);
+        } catch (e) { finish(); }
+      });
+    }
+    script.onload = function () {
+      clearOldCache().then(fetchData).then(function () { return createUnityInstance(canvas, config, function (p) { setFill(dataParts ? 80 + p * 20 : p * 100); }); })
+        .then(function () { if (blobUrl) URL.revokeObjectURL(blobUrl); clearInterval(tipTimer); document.getElementById("load").style.display = "none"; })
+        .catch(function (m) { var e = document.getElementById("err"); e.style.display = "block"; e.textContent = T("โหลดไม่สำเร็จ: ", "Could not load: ") + m; });
+    };
+    script.onerror = function () { var e = document.getElementById("err"); e.style.display = "block"; e.textContent = T("โหลดไม่สำเร็จ: ไม่พบไฟล์เกม ", "Could not load: game file missing ") + script.src; };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>

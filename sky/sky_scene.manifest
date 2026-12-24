@@ -1,0 +1,81 @@
+ManifestFileVersion: 0
+UnityVersion: 6000.6.7f1
+CRC: 3714014891
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: b25df7e3e4f25d429e17e7a96c64df41
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 11f93b5060605f9836a4aeefd7528b0b
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 12ae7837b5a082cd1c9db91b1409a767
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 23
+  Script: {instanceID: 0}
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 33
+  Script: {instanceID: 0}
+- Class: 43
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 64
+  Script: {instanceID: 0}
+- Class: 65
+  Script: {instanceID: 0}
+- Class: 89
+  Script: {instanceID: 0}
+- Class: 104
+  Script: {instanceID: 0}
+- Class: 108
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: c747a088dd127c148aa459b163b2e59a, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 43dfc3f8dc8cacf4995c2dc0698b96df, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 5858572b34d3f3c4e8d4772a80704102, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 91d8cdafed722d64ea5915ca04b3fe6e, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: be4a102cce3026b4db731fad4ffc6339, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 0b2db86121404754db890f4c8dfe81b2, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 66f335fb1ffd8684294ad653bf1c7564, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 558a8e2b6826cf840aae193990ba9f2e, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 899c54efeace73346a0a16faa3afe726, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 221518ef91623a7438a71fef23660601, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: d7fd9488000d3734a9e00ee676215985, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+- Class: 157
+  Script: {instanceID: 0}
+- Class: 196
+  Script: {instanceID: 0}
+- Class: 198
+  Script: {instanceID: 0}
+- Class: 199
+  Script: {instanceID: 0}
+- Class: 205
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Game/MapSplitTmp/SkyStage.unity
+Dependencies: []

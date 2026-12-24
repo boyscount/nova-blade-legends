@@ -1,0 +1,52 @@
+ManifestFileVersion: 0
+UnityVersion: 6000.6.7f1
+CRC: 101125197
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 25b2ad49f12d576f3518cfdcdd078946
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 4f65a72ce0cbc43fe7fcf2e650b972df
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 7e996e6c5e1617908611b1786dc45249
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 23
+  Script: {instanceID: 0}
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 33
+  Script: {instanceID: 0}
+- Class: 43
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 89
+  Script: {instanceID: 0}
+- Class: 104
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: 3d1b606ea770d9f41ba8b3c670b2a307, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+- Class: 157
+  Script: {instanceID: 0}
+- Class: 196
+  Script: {instanceID: 0}
+- Class: 198
+  Script: {instanceID: 0}
+- Class: 199
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Game/MapSplitTmp/Map5GamePart2.unity
+Dependencies:
+- C:/Users/MP25BD7K/Documents/nova-blade-unity/Builds/WebGL_PC/map5/map5_common
